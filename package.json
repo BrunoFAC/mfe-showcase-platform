@@ -1,0 +1,25 @@
+{
+	"name": "@acme/platform",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"engines": { "node": ">=22" },
+	"scripts": {
+		"install:all": "node scripts/runAll.mjs ci",
+		"check:singletons": "node scripts/checkSingletons.mjs",
+		"check:all": "node scripts/checkSingletons.mjs && node scripts/runAll.mjs run check",
+		"build:all": "node scripts/runAll.mjs run build",
+		"test:all": "node scripts/runAll.mjs run test",
+		"types:sync": "node scripts/syncTypes.mjs",
+		"dev:all": "node scripts/devAll.mjs",
+		"preview": "node preview/server.mjs",
+		"build:pages": "node scripts/buildPages.mjs",
+		"preview:pages": "node preview/server.mjs --pages",
+		"e2e:pages": "node scripts/buildPages.mjs && playwright test -c playwright.pages.config.ts",
+		"e2e": "node scripts/runAll.mjs run build && playwright test"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@playwright/test": "1.66.1"
+	}
+}

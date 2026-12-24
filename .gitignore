@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.mf/
+test-results/
+playwright-report/
+blob-report/
+*.log
+
+# Atomica Code
+/.atomica
