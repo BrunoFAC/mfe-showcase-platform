@@ -1,0 +1,43 @@
+name: e2e
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The five repositories (BrunoFAC/mfe-showcase-*) are
+# checked out side by side, exactly like the local layout the platform scripts expect.
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: platform
+      - uses: actions/checkout@v4
+        with:
+          repository: BrunoFAC/mfe-showcase-shared
+          path: shared
+      - uses: actions/checkout@v4
+        with:
+          repository: BrunoFAC/mfe-showcase-catalog
+          path: catalog
+      - uses: actions/checkout@v4
+        with:
+          repository: BrunoFAC/mfe-showcase-orders
+          path: orders
+      - uses: actions/checkout@v4
+        with:
+          repository: BrunoFAC/mfe-showcase-host
+          path: host
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run install:all
+      - run: npm run check:singletons
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e # builds the four apps, starts preview/server.mjs, runs Playwright

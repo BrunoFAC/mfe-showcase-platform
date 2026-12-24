@@ -1,0 +1,11 @@
+# Weekly dependency updates. npm keeps the exact pins of package.json (ADR-013) and updates the lockfile.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
