@@ -14,22 +14,22 @@ jobs:
       run:
         working-directory: platform
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: platform
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: BrunoFAC/mfe-showcase-shared
           path: shared
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: BrunoFAC/mfe-showcase-catalog
           path: catalog
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: BrunoFAC/mfe-showcase-orders
           path: orders
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: BrunoFAC/mfe-showcase-host
           path: host
